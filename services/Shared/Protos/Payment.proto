@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+option csharp_namespace = "PaymentProto";
+package payment;
+
+service PaymentService {
+  rpc CreatePayment (CreatePaymentRequest)
+      returns (CreatePaymentResponse);
+
+  rpc CapturePayment (CapturePaymentRequest)
+      returns (CapturePaymentResponse);
+}
+
+message CreatePaymentRequest {
+  int64 amount_minor = 1;
+  string currency = 2;
+  string return_url = 3;
+  string cancel_url = 4;
+  string idempotency_key = 5;
+}
+
+message CreatePaymentResponse {
+  string payment_id = 1;          // INTERNAL payment ID
+  string approval_url = 2;
+  PaymentStatus status = 3;
+}
+
+message CapturePaymentRequest {
+  string external_payment_id = 1; // PAYPAL ORDER ID (FIX)
+  string token = 2;
+}
+
+message CapturePaymentResponse {
+  string payment_id = 1;          // INTERNAL payment ID
+  PaymentStatus status = 2;
+  string failure_reason = 3;
+}
+
+enum PaymentStatus {
+  PAYMENT_STATUS_UNSPECIFIED = 0;
+  PENDING = 1;
+  COMPLETED = 2;
+  FAILED = 3;
+}

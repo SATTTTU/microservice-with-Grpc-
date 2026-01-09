@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+option csharp_namespace = "OrderProto";
+
+package order;
+
+service OrderService {
+  rpc CreateOrder (CreateOrderRequest) returns (CreateOrderResponse);
+  rpc GetOrder (GetOrderRequest) returns (GetOrderResponse);
+  rpc UpdateOrderStatus (UpdateOrderStatusRequest) returns (UpdateOrderStatusResponse);
+}
+
+enum Currency {
+  CURRENCY_UNSPECIFIED = 0;
+  CURRENCY_USD = 1;
+  CURRENCY_EUR = 2;
+  CURRENCY_GBP = 3;
+  CURRENCY_JPY = 4;
+  CURRENCY_AUD = 5;
+}
+
+enum OrderStatus {
+  ORDER_STATUS_UNSPECIFIED = 0;
+  ORDER_STATUS_PENDING = 1;
+  ORDER_STATUS_PAID = 2;
+  ORDER_STATUS_FAILED = 3;
+  ORDER_STATUS_CANCELLED = 4;
+  ORDER_STATUS_COMPLETED = 5;
+}
+
+message CreateOrderRequest {
+  int32 userId = 1;
+  int64 amount = 2;
+  Currency currency = 3;
+}
+
+message CreateOrderResponse {
+  int32 orderId = 1;
+  int64 amount = 2;
+  Currency currency = 3;
+  OrderStatus status = 4;
+  string payment_id = 5;
+  string approval_url = 6;
+}
+
+message GetOrderRequest {
+  int32 orderId = 1;
+}
+
+message GetOrderResponse {
+  int32 orderId = 1;
+  int32 userId = 2;
+  int64 amount = 3;
+  Currency currency = 4;
+  OrderStatus status = 5;
+}
+
+message UpdateOrderStatusRequest {
+  int32 orderId = 1;
+  OrderStatus status = 2;
+}
+
+message UpdateOrderStatusResponse {
+  bool ok = 1;
+}
